@@ -1,0 +1,6 @@
+{
+  "name": "Neon Rush 3D",
+  "description": "A vibrant 3D arcade racing game featuring selectable sports cars, three distinct environments, nitro boosts, coin collecting, dynamic traffic, and Web Audio synthesis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

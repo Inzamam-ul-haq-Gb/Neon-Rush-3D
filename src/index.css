@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #10152e;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+.font-display {
+  font-family: 'Oxanium', system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toastPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.05);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -26px) scale(0.95);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.5s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-pop {
+  animation: toastPop 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Vibrant arcade range slider */
+input[type='range'].neon-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+
+input[type='range'].neon-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #00e5ff, #8b5cf6);
+  border: 2px solid #ffffff;
+  cursor: pointer;
+}
+
+input[type='range'].neon-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #00e5ff, #8b5cf6);
+  border: 2px solid #ffffff;
+  cursor: pointer;
+}
+
+/* Subtle diagonal race sheen on primary buttons */
+.btn-glow-cyan {
+  box-shadow: 0 8px 28px rgba(0, 229, 255, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+
+.btn-glow-pink {
+  box-shadow: 0 8px 28px rgba(255, 61, 154, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+}
+
+.btn-glow-orange {
+  box-shadow: 0 8px 24px rgba(255, 138, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-pop-in,
+  .animate-toast-pop {
+    animation: none;
+  }
+}
