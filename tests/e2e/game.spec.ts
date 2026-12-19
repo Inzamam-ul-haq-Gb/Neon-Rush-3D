@@ -8,9 +8,12 @@ test.beforeEach(async ({ page }) => {
 test('menu navigation selects a car, track, and difficulty', async ({ page }) => {
   await page.getByRole('button', { name: 'Garage' }).click();
   await expect(page.getByText('GARAGE', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Phantom R' }).click();
   await page.getByRole('button', { name: 'Nova X9' }).click();
   await expect(page.getByRole('button', { name: /UNLOCK/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Phantom R' }).click();
   await page.getByRole('button', { name: 'Back' }).click();
+  await expect(page.getByText('Phantom R', { exact: true })).toBeVisible();
 
   await page.getByRole('button', { name: 'Tracks' }).click();
   await page.getByRole('button', { name: 'Tropical Coast' }).click();
